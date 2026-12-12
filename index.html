@@ -7,7 +7,7 @@
 <meta name="description" content="拖动指尖，或轻轻张开手掌，让一树星光为你绽放。圣诞快乐！">
 <title>圣诞快乐 · Noël</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2364101a'/%3E%3Cpath fill='%23ffde95' d='M24 3L29 17 45 18 32 28 37 44 24 34 11 44 16 28 3 18 19 17Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="noel.css">
+<link rel="stylesheet" href="noel.css?v=mobile2">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="library">
@@ -59,12 +59,24 @@
     <button data-scene="2" aria-pressed="false"><svg><use href="#love"/></svg>爱心</button>
   </div>
   <div class="tips"><svg><use href="#mouse"/></svg><span>拖动旋转</span><b>·</b>点击绽放</div>
+  <video id="viewfinder" aria-label="本机前置摄像头预览" muted playsinline webkit-playsinline autoplay disablepictureinpicture x5-playsinline="true" hidden></video>
 </main>
+<dialog id="cameraHelp" aria-labelledby="cameraTitle" aria-describedby="cameraIssue">
+  <button class="round" id="closeCameraHelp" aria-label="关闭摄像头提示"><svg><use href="#close"/></svg></button>
+  <svg class="seal"><use href="#palm"/></svg>
+  <h2 id="cameraTitle">试试系统浏览器</h2>
+  <p id="cameraIssue"></p>
+  <p id="inAppSteps">点右上角「···」，选择「在浏览器中打开」。也可以复制链接，在 Safari 或 Chrome 中打开。</p>
+  <p class="touchTip">不用摄像头也能玩<br>按住星光让它散开，松手聚拢，滑动旋转。</p>
+  <label id="manualLink" hidden>长按下方链接即可复制<input id="pageLink" aria-label="网页版链接" readonly></label>
+  <button id="copyLink" class="primary">复制网页链接</button>
+  <button id="useTouch">用触屏玩</button>
+</dialog>
 <dialog id="guide" aria-labelledby="guide-title">
   <button id="dismiss" class="round" aria-label="关闭"><svg><use href="#close"/></svg></button>
   <svg class="seal"><use href="#flake"/></svg>
   <h2 id="guide-title">互动指南</h2>
-  <p>轻点星光让它绽放，拖动可旋转造型。<br>开启摄像头后，试着在镜头前伸出一只手。</p>
+  <p>轻点绽放，按住散开，松手聚拢，拖动旋转。<br>允许使用前置摄像头后，让整只手进入预览框。</p>
   <ul>
     <li><svg><use href="#palm"/></svg><strong>张开手掌</strong><span>让粒子向四周散开</span></li>
     <li><svg><use href="#fist"/></svg><strong>握紧拳头</strong><span>让星光重新聚拢</span></li>
@@ -75,6 +87,6 @@
 </dialog>
 <script src="scene.js"></script>
 <script src="music.js"></script>
-<script src="page.js"></script>
+<script src="page.js?v=mobile2"></script>
 </body>
 </html>
